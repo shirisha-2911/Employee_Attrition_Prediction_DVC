@@ -1,0 +1,10 @@
+/models
+# Python cache
+__pycache__/
+*.pyc
+
+# MLflow local database
+mlflow.db
+
+# Backup script
+employee_attrition_hpt_backup.py

@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python employee_attrition_hpt.py
+    deps:
+    - path: data/Employee Attrition.csv
+      hash: md5
+      md5: 2225663618aa21d55b2bf1d8be9dd36a
+      size: 7640348
+    - path: employee_attrition_hpt.py
+      hash: md5
+      md5: bdccb92e5fa8cd1c829b226b601f1bf2
+      size: 6898
+    - path: requirements.txt
+      hash: md5
+      md5: 377f3bd6b29e1ebba7b8acfe0bcc3b46
+      size: 59
+    - path: src/
+      hash: md5
+      md5: cd46778232e731d88d7f959ce65397ff.dir
+      size: 29831
+      nfiles: 14
+    params:
+      params.yaml:
+        cv_splits: 5
+        n_trials: 2
+        random_state: 42
+        test_size: 0.2
+    outs:
+    - path: models/
+      hash: md5
+      md5: f7bf0e123a541b9259d5c7ac47593eab.dir
+      size: 15183
+      nfiles: 2

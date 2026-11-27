@@ -1,0 +1,17 @@
+
+stages:
+  train:
+    cmd: python employee_attrition_hpt.py
+    deps:
+      - employee_attrition_hpt.py
+      - src/
+      - data/Employee Attrition.csv
+      - requirements.txt
+    params:
+      - params.yaml:
+          - n_trials
+          - test_size
+          - random_state
+          - cv_splits
+    outs:
+      - models/
