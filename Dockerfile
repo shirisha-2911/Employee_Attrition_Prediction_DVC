@@ -1,3 +1,4 @@
+
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -6,9 +7,11 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY employee_attrition_hpt.py .
-COPY data/ ./data/
+COPY app.py .
 COPY src/ ./src/
-COPY reports/ ./reports/
+COPY models/ ./models/
+COPY data/ ./data/
 
-CMD ["python", "employee_attrition_hpt.py"]
+EXPOSE 8501
+
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
