@@ -7,4 +7,6 @@ __pycache__/
 mlflow.db
 
 # Backup script
+employee_attrition_hpt_backup.py.venv/ 
+.venv/
 employee_attrition_hpt_backup.py
